@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentinel Edge | Public Safety Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar" aria-label="Platform status">
+      <a class="brand" href="#" aria-label="Sentinel Edge home">
+        <span class="brand-mark">SE</span>
+        <span>
+          <strong>Sentinel Edge</strong>
+          <small>Real-time public safety platform</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#operations">Operations</a>
+        <a href="#coverage">Coverage</a>
+        <a href="#incidents">Incidents</a>
+        <a href="#workflow">Workflow</a>
+      </nav>
+
+      <div class="system-chip">
+        <span class="pulse"></span>
+        <span>Edge mesh online</span>
+      </div>
+    </header>
+
+    <section class="hero" id="operations">
+      <div class="hero-copy">
+        <p class="eyebrow">Edge computing platform</p>
+        <h1>Real-time public safety monitoring at the city edge.</h1>
+        <p class="intro">
+          Sentinel Edge analyzes CCTV, IoT sensors, traffic feeds, and emergency signals close to where events happen,
+          reducing latency for faster alerts and coordinated response.
+        </p>
+
+        <div class="control-strip" aria-label="Incident simulation controls">
+          <button class="scenario-button active" data-scenario="normal">
+            <span class="dot green"></span> Normal
+          </button>
+          <button class="scenario-button" data-scenario="crowd">
+            <span class="dot amber"></span> Crowd Surge
+          </button>
+          <button class="scenario-button" data-scenario="smoke">
+            <span class="dot red"></span> Smoke Alert
+          </button>
+          <button class="scenario-button" data-scenario="flood">
+            <span class="dot cyan"></span> Flood Risk
+          </button>
+        </div>
+
+        <div class="hero-metrics" aria-label="Live platform metrics">
+          <article>
+            <span id="latencyMetric">18ms</span>
+            <small>Median edge latency</small>
+          </article>
+          <article>
+            <span id="cameraMetric">2,418</span>
+            <small>Camera feeds analyzed</small>
+          </article>
+          <article>
+            <span id="riskMetric">Low</span>
+            <small>City risk state</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="scene-panel" aria-label="3D city monitoring model">
+        <canvas id="cityCanvas"></canvas>
+        <div class="scene-overlay">
+          <span id="scenarioLabel">Normal Operations</span>
+          <strong id="nodeCount">42 edge nodes</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="operations-grid" id="coverage">
+      <article class="ops-panel live-map">
+        <div class="panel-heading">
+          <span>Coverage Map</span>
+          <strong>Urban Zone A-17</strong>
+        </div>
+        <div class="mini-map" aria-label="Live safety coverage map">
+          <span class="zone zone-a">Transit Hub</span>
+          <span class="zone zone-b">Market</span>
+          <span class="zone zone-c">River Gate</span>
+          <span class="beacon b1"></span>
+          <span class="beacon b2"></span>
+          <span class="beacon b3"></span>
+          <span class="beacon b4"></span>
+          <span class="route r1"></span>
+          <span class="route r2"></span>
+        </div>
+      </article>
+
+      <article class="ops-panel">
+        <div class="panel-heading">
+          <span>AI Signal Fusion</span>
+          <strong id="fusionState">Stable</strong>
+        </div>
+        <div class="signal-list">
+          <div>
+            <label>Video anomaly</label>
+            <progress id="videoSignal" max="100" value="18"></progress>
+          </div>
+          <div>
+            <label>Acoustic spike</label>
+            <progress id="audioSignal" max="100" value="12"></progress>
+          </div>
+          <div>
+            <label>Mobility congestion</label>
+            <progress id="mobilitySignal" max="100" value="22"></progress>
+          </div>
+          <div>
+            <label>Environmental hazard</label>
+            <progress id="environmentSignal" max="100" value="15"></progress>
+          </div>
+        </div>
+      </article>
+
+      <article class="ops-panel incident-panel" id="incidents">
+        <div class="panel-heading">
+          <span>Incident Queue</span>
+          <strong id="incidentCount">3 active</strong>
+        </div>
+        <ul class="incident-list" id="incidentList"></ul>
+      </article>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="section-title">
+        <p class="eyebrow">Response workflow</p>
+        <h2>Detect, decide, dispatch, and verify across distributed edge nodes.</h2>
+      </div>
+      <div class="workflow-steps">
+        <article>
+          <span>01</span>
+          <h3>Ingest</h3>
+          <p>Edge gateways normalize feeds from cameras, drones, sensors, and emergency call systems.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Analyze</h3>
+          <p>Local AI models detect hazards without waiting for a central cloud round trip.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Prioritize</h3>
+          <p>Events are ranked by risk, confidence, location, and response-team availability.</p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3>Coordinate</h3>
+          <p>Verified alerts reach police, fire, medical, traffic, and civic command teams.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
